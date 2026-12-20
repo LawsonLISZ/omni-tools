@@ -1,4 +1,4 @@
-import { BrowserRouter, useRoutes } from 'react-router-dom';
+import { HashRouter, useRoutes } from 'react-router-dom';
 import routesConfig from '../config/routesConfig';
 import Navbar from './Navbar';
 import { Suspense, useState, useEffect } from 'react';
@@ -59,7 +59,7 @@ function App() {
         >
           <CustomSnackBarProvider>
             <UserTypeFilterProvider>
-              <BrowserRouter>
+              <HashRouter>
                 <Navbar
                   mode={mode}
                   onChangeMode={() => {
@@ -70,7 +70,7 @@ function App() {
                 <Suspense fallback={<Loading />}>
                   <AppRoutes />
                 </Suspense>
-              </BrowserRouter>
+              </HashRouter>
             </UserTypeFilterProvider>
           </CustomSnackBarProvider>
         </SnackbarProvider>
